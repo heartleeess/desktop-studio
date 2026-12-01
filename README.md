@@ -2,7 +2,7 @@
 
 # Desktop Studio
 
-**Liquid Glass icons and a customizable dock for Windows 10.**  
+**Liquid Glass icons and a customizable dock for Windows 10.**<br>
 **Стеклянные значки и настраиваемый док для Windows 10.**
 
 [![English](https://img.shields.io/badge/Read_in-English-242938?style=flat-square)](#english)
@@ -12,18 +12,19 @@
 [![Liquid Glass](https://img.shields.io/badge/Icon_themes-Liquid_Glass-8E50D4?style=flat-square)](#what-you-can-change)
 [![Custom dock](https://img.shields.io/badge/Desktop-Custom_dock-167B79?style=flat-square)](#what-you-can-change)
 
-[![Windows releases](https://img.shields.io/badge/Windows_releases-6554E8?style=for-the-badge)](https://github.com/heartleeess/desktop-studio/releases)
+[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-6554E8?style=for-the-badge)](https://github.com/heartleeess/desktop-studio/releases/latest/download/DesktopStudio.exe)
+[![Скачать для Windows](https://img.shields.io/badge/Скачать_для_Windows-6554E8?style=for-the-badge)](https://github.com/heartleeess/desktop-studio/releases/latest/download/DesktopStudio.exe)
+
+[Release notes](https://github.com/heartleeess/desktop-studio/releases/latest) · [Что нового](https://github.com/heartleeess/desktop-studio/releases/latest)
+
+
 [![Build from source](https://img.shields.io/badge/Build_from_source-161B22?style=for-the-badge&logo=github&logoColor=white)](#build-from-source)
 
 </div>
 
-<!--
-После добавления docs/screenshots/hero.png раскомментируй этот блок.
-
 <p align="center">
-  <img src="docs/screenshots/hero.png" width="100%" alt="Desktop Studio on Windows 10 with Liquid Glass icons and a horizontal dock">
+  <a href="docs/screenshots/studio-blue.png"><img src="docs/screenshots/studio-blue.png" width="900" alt="Desktop Studio 1.7.11 in the blue theme, showing the icon preview and dock settings"></a>
 </p>
--->
 
 ---
 
@@ -46,13 +47,13 @@ Desktop Studio lets you change how your Windows 10 desktop looks and how you get
 
 ### Gallery
 
-<!--
-После добавления обоих файлов раскомментируй таблицу.
-
-| Desktop icon themes | Dock themes |
+| Dark interface · Тёмная тема | Light interface · Светлая тема |
 | :---: | :---: |
-| <img src="docs/screenshots/icon-themes.png" width="420" alt="Desktop shortcuts with coordinated Liquid Glass icon themes"> | <img src="docs/screenshots/dock.png" width="420" alt="Desktop Studio dock themes and layout options"> |
--->
+| <a href="docs/screenshots/studio-dark.png"><img src="docs/screenshots/studio-dark.png" width="440" alt="Desktop Studio in the dark interface theme"></a> | <a href="docs/screenshots/studio-light.png"><img src="docs/screenshots/studio-light.png" width="440" alt="Desktop Studio in the light interface theme"></a> |
+
+| Five dock themes · Пять тем дока | Right-edge dock · Док справа |
+| :---: | :---: |
+| <a href="docs/screenshots/dock-themes.png"><img src="docs/screenshots/dock-themes.png" width="600" alt="Rendered dock previews for Frost, Graphite, Aurora, Black, and White"></a> | <a href="docs/screenshots/dock-right.png"><img src="docs/screenshots/dock-right.png" width="150" alt="Rendered preview of the Aurora dock positioned on the right"></a> |
 
 Start with **Frost** for a cool glass finish, **Glossy Burgundy** for a deeper accent, or **Black** and **White** for a monochrome desktop.
 
@@ -70,7 +71,7 @@ Start with **Frost** for a cool glass finish, **Glossy Burgundy** for a deeper a
 
 ### Build from source
 
-Check [GitHub Releases](https://github.com/heartleeess/desktop-studio/releases) for a prebuilt `.exe`. You can also build it locally in PowerShell.
+You can [download DesktopStudio.exe](https://github.com/heartleeess/desktop-studio/releases/latest/download/DesktopStudio.exe) or build it locally in PowerShell.
 
 ```powershell
 git clone https://github.com/heartleeess/desktop-studio.git
@@ -81,6 +82,8 @@ cd desktop-studio
 
 To build and run the project's smoke tests, use `.\build.ps1 -Smoke`. Test output is saved in `artifacts`.
 
+The glass effect source is in [GlassMotion.hlsl](src/GlassMotion.hlsl). Its visual reference is [Muggleee/liquid-glass](https://github.com/Muggleee/liquid-glass).
+
 ### Feedback
 
 [Open an issue](https://github.com/heartleeess/desktop-studio/issues/new) to report a bug or suggest a theme. For visual issues, include a screenshot, your Windows version, and the theme you selected. If a shortcut renders incorrectly, mention whether it’s a Steam shortcut, a folder, a regular shortcut, or a system icon.
@@ -90,6 +93,8 @@ To build and run the project's smoke tests, use `.\build.ps1 -Smoke`. Test outpu
 ## Русский
 
 Desktop Studio помогает оформить рабочий стол Windows 10 под себя. Подбери стеклянную тему для значков, настрой док под обои и закрепи в нём приложения, которыми пользуешься каждый день.
+
+[Скриншоты интерфейса и дока](#gallery) показывают синюю, тёмную и светлую темы приложения и все пять тем панели.
 
 ### Что можно настроить
 
@@ -115,7 +120,7 @@ Desktop Studio помогает оформить рабочий стол Windows
 
 ### Как запустить
 
-Понадобятся **Windows 10 x64** и **.NET Framework 4.8**. Готовые сборки можно искать в [GitHub Releases](https://github.com/heartleeess/desktop-studio/releases). Чтобы собрать приложение самостоятельно, выполни в PowerShell команды из раздела [Build from source](#build-from-source).
+Скачай [DesktopStudio.exe](https://github.com/heartleeess/desktop-studio/releases/latest/download/DesktopStudio.exe) и запусти файл. Понадобятся **Windows 10 x64** и **.NET Framework 4.8**. Для самостоятельной сборки выполни команды из раздела [Build from source](#build-from-source).
 
 ### Обратная связь
 
