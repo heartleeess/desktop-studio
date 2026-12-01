@@ -1,0 +1,98 @@
+﻿<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ TextElement.FontFamily="Segoe UI" UseLayoutRounding="True" SnapsToDevicePixels="True">
+ <Grid.Resources>
+  <Style x:Key="Chip" TargetType="Button">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource SearchInk}"/>
+   <Setter Property="Padding" Value="11,5"/><Setter Property="Margin" Value="0,0,4,0"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="chip" CornerRadius="10" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="chip" Property="Opacity" Value=".77"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="chip" Property="Opacity" Value=".58"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Grid.Resources>
+ <Border CornerRadius="17" Background="{DynamicResource SearchSurface}" Padding="15">
+  <Grid>
+   <Grid.RowDefinitions>
+    <RowDefinition Height="43"/><RowDefinition Height="Auto" MinHeight="41"/><RowDefinition Height="*"/>
+   </Grid.RowDefinitions>
+   <Border CornerRadius="12" Background="{DynamicResource SearchField}" Padding="12,0">
+    <Grid>
+     <Grid.ColumnDefinitions><ColumnDefinition Width="27"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <Path Width="16" Height="16" VerticalAlignment="Center" Stretch="Uniform" StrokeThickness="1.55"
+       Stroke="{DynamicResource SearchInk}" Data="M 4,12 A 5,5 0 1 1 11,5 A 5,5 0 1 1 4,12 M 11,11 L 17,17"/>
+     <TextBlock x:Name="Prompt" Grid.Column="1" VerticalAlignment="Center" IsHitTestVisible="False"
+       Text="Введите имя файла или приложения" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource SearchMuted}" FontSize="14"/>
+     <TextBox x:Name="Input" Grid.Column="1" Padding="0" BorderThickness="0" Background="Transparent" FontSize="14"
+       Foreground="{DynamicResource SearchInk}" CaretBrush="{DynamicResource SearchInk}" VerticalContentAlignment="Center"
+       AutomationProperties.Name="Поиск по файлам, приложениям, окнам и ярлыкам"/>
+    </Grid>
+   </Border>
+   <WrapPanel x:Name="Categories" Grid.Row="1" VerticalAlignment="Center" Margin="0,6">
+    <Button x:Name="All" Content="Все" Style="{StaticResource Chip}"/>
+    <Button x:Name="Apps" Content="Приложения" Style="{StaticResource Chip}"/>
+    <Button x:Name="Files" Content="Файлы" Style="{StaticResource Chip}"/>
+    <Button x:Name="Items" Content="Ярлыки" Style="{StaticResource Chip}"/>
+    <Button x:Name="Windows" Content="Окна" Style="{StaticResource Chip}"/>
+   </WrapPanel>
+   <Grid Grid.Row="2" x:Name="Body">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="1.25*"/><ColumnDefinition x:Name="DetailColumn" Width="*"/></Grid.ColumnDefinitions>
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="27"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <TextBlock x:Name="ResultHeading" Text="Результаты" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource SearchMuted}" Margin="5,5,0,0"/>
+     <ListBox x:Name="Matches" Grid.Row="1" Background="Transparent" BorderThickness="0"
+       ScrollViewer.VerticalScrollBarVisibility="Hidden" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+      <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem">
+       <Setter Property="Padding" Value="8,4"/><Setter Property="Margin" Value="0,0,1,3"/>
+       <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Foreground" Value="{DynamicResource SearchInk}"/>
+       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+        <Border x:Name="row" Padding="{TemplateBinding Padding}" CornerRadius="9" Background="Transparent">
+         <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="{DynamicResource SearchField}"/></Trigger>
+         <Trigger Property="IsSelected" Value="True"><Setter TargetName="row" Property="Background" Value="{DynamicResource SearchHighlight}"/></Trigger>
+        </ControlTemplate.Triggers>
+       </ControlTemplate></Setter.Value></Setter>
+      </Style></ListBox.ItemContainerStyle>
+      <ListBox.ItemTemplate><DataTemplate>
+       <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="35"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Border Width="28" Height="28" HorizontalAlignment="Left" VerticalAlignment="Center" CornerRadius="7" Background="{DynamicResource SearchField}">
+         <Grid>
+          <TextBlock Text="{Binding Initial}" Visibility="{Binding Fallback}" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold"/>
+          <Image Source="{Binding Icon}" Width="21" Height="21" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+         </Grid>
+        </Border>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+         <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+         <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource SearchMuted}" FontSize="11" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+       </Grid>
+      </DataTemplate></ListBox.ItemTemplate>
+     </ListBox>
+     <TextBlock x:Name="Empty" Grid.Row="1" Margin="6,8,5,0" Text="Ничего не найдено" Foreground="{DynamicResource SearchMuted}" Visibility="Collapsed"/>
+    </Grid>
+    <Border x:Name="Details" Grid.Column="1" Margin="10,0,0,0" Background="{DynamicResource SearchField}" CornerRadius="13" Padding="13" Visibility="Hidden">
+     <StackPanel VerticalAlignment="Center">
+      <Border Width="62" Height="62" Background="{DynamicResource SearchHighlight}" CornerRadius="16" HorizontalAlignment="Center">
+       <Grid>
+        <TextBlock Text="{Binding Initial}" Visibility="{Binding Fallback}" FontSize="25" Foreground="{DynamicResource SearchInk}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <Image Source="{Binding Icon}" Width="46" Height="46" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+       </Grid>
+      </Border>
+      <TextBlock Text="{Binding Name}" Foreground="{DynamicResource SearchInk}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" FontSize="16" FontWeight="SemiBold" Margin="0,10,0,3"/>
+      <TextBlock Text="{Binding Detail}" ToolTip="{Binding Detail}" Foreground="{DynamicResource SearchMuted}"
+       TextAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="12"/>
+      <Button x:Name="Open" Content="Открыть" Background="{DynamicResource SearchHighlight}" Style="{StaticResource Chip}" Margin="0,12,0,0" HorizontalAlignment="Center"/>
+     </StackPanel>
+    </Border>
+   </Grid>
+  </Grid>
+ </Border>
+</Grid>

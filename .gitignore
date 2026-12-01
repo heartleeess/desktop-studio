@@ -1,0 +1,14 @@
+﻿/dist/
+/artifacts/
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.exe
+*.pdb
+*.log
+settings.json
+icons-backup.json
+dock-taskbar-session.json
+TaskbarPlugins/
