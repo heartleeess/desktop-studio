@@ -10,6 +10,7 @@
 
 [![Windows 10 x64](https://img.shields.io/badge/Windows_10-x64-2D70CE?style=flat-square)](#requirements)
 [![Liquid Glass](https://img.shields.io/badge/Icon_themes-Liquid_Glass-8E50D4?style=flat-square)](#what-you-can-change)
+[![MIT license](https://img.shields.io/badge/license-MIT-3F8158?style=flat-square)](LICENSE)
 [![Custom dock](https://img.shields.io/badge/Desktop-Custom_dock-167B79?style=flat-square)](#what-you-can-change)
 
 [![Download for Windows](https://img.shields.io/badge/Download_for_Windows-6554E8?style=for-the-badge)](https://github.com/heartleeess/desktop-studio/releases/latest/download/DesktopStudio.exe)
@@ -69,6 +70,18 @@ Start with **Frost** for a cool glass finish, **Glossy Burgundy** for a deeper a
 - Windows 10 x64
 - .NET Framework 4.8
 
+### Download and verify
+
+Get **DesktopStudio.exe** from [GitHub Releases](https://github.com/heartleeess/desktop-studio/releases/latest). The release also includes a **SHA256SUMS.txt** file for checking the download. In PowerShell, from the folder containing the EXE, run:
+
+```powershell
+Get-FileHash .\DesktopStudio.exe -Algorithm SHA256
+```
+
+Compare the result with the hash in the release. You can also build from the published source below.
+
+To undo customization, use the app’s controls to restore the original icons or bring back the Windows taskbar.
+
 ### Build from source
 
 You can [download DesktopStudio.exe](https://github.com/heartleeess/desktop-studio/releases/latest/download/DesktopStudio.exe) or build it locally in PowerShell.
@@ -86,7 +99,7 @@ The glass effect source is in [GlassMotion.hlsl](src/GlassMotion.hlsl). Its visu
 
 ### Feedback
 
-[Open an issue](https://github.com/heartleeess/desktop-studio/issues/new) to report a bug or suggest a theme. For visual issues, include a screenshot, your Windows version, and the theme you selected. If a shortcut renders incorrectly, mention whether it’s a Steam shortcut, a folder, a regular shortcut, or a system icon.
+[Open an issue](https://github.com/heartleeess/desktop-studio/issues/new/choose) to report a bug or suggest a theme. For visual issues, include a screenshot, your Windows version, and the theme you selected. If a shortcut renders incorrectly, mention whether it’s a Steam shortcut, a folder, a regular shortcut, or a system icon.
 
 ---
 
@@ -122,6 +135,19 @@ Desktop Studio помогает оформить рабочий стол Windows
 
 Скачай [DesktopStudio.exe](https://github.com/heartleeess/desktop-studio/releases/latest/download/DesktopStudio.exe) и запусти файл. Понадобятся **Windows 10 x64** и **.NET Framework 4.8**. Для самостоятельной сборки выполни команды из раздела [Build from source](#build-from-source).
 
+### Проверка скачанного файла
+
+В [релизе](https://github.com/heartleeess/desktop-studio/releases/latest) рядом с EXE есть файл **SHA256SUMS.txt**. Выполни в PowerShell команду `Get-FileHash .\DesktopStudio.exe -Algorithm SHA256` и сравни результат с хешем в релизе.
+
+В приложении можно вернуть исходные значки и восстановить панель задач Windows.
+
 ### Обратная связь
 
-Если ярлык выглядит неправильно или хочется предложить новую тему, [напиши в Issues](https://github.com/heartleeess/desktop-studio/issues/new). Приложи скриншот, укажи версию Windows и название темы. Для проблем со значками также укажи тип элемента — ярлык Steam, папка, обычный ярлык или системный значок.
+Если ярлык выглядит неправильно или хочется предложить новую тему, [напиши в Issues](https://github.com/heartleeess/desktop-studio/issues/new/choose). Приложи скриншот, укажи версию Windows и название темы. Для проблем со значками также укажи тип элемента — ярлык Steam, папка, обычный ярлык или системный значок.
+
+---
+
+## License · Лицензия
+
+Desktop Studio is available under the [MIT License](LICENSE).<br>
+Desktop Studio распространяется по [лицензии MIT](LICENSE).
